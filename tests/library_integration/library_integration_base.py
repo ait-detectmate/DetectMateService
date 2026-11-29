@@ -4,10 +4,11 @@ import signal
 import socket
 import yaml
 import sys
-from subprocess import Popen, PIPE, TimeoutExpired
+from subprocess import Popen, PIPE, TimeoutExpired, STDOUT
+from pathlib import Path
 
-
-AUDIT_LOG = "tests/library_integration/audit.log"
+AUDIT_LOG = str(Path(__file__).resolve().parent / "audit.log")
+AUDIT_TEMPLATES = str(Path(__file__).resolve().parent / "audit_templates.txt")
 
 
 def free_port() -> str:
@@ -34,7 +35,10 @@ def start_service(module_path, settings, config, settings_file, config_file):
     for attempt in range(max_retries):
         status = Popen([sys.executable, "-m", "service.client", "--url",
                        url, "status"], cwd=module_path, stdout=PIPE)
-        stdout = status.communicate(timeout=5)
+        try:
+            stdout = status.communicate(timeout=5)
+        except ConnectionError:
+            pass
         time.sleep(1)
         try:
             data = json.loads(stdout[0])
