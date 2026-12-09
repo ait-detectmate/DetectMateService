@@ -42,6 +42,27 @@ To run the tests, run the following command:
 uv run --dev pytest
 ```
 
+### Cross-repo checks
+
+Every pull request runs the Ecosystem check from
+[DetectMateWorkspace](https://github.com/ait-detectmate/DetectMateWorkspace). It tests the
+PR's Service commit together with DetectMateLibrary and DetectMatePerformance at their last
+known-good commits, using the cross-repo tests in DetectMateWorkspace.
+
+If your change needs an open PR in another DetectMate repo, add a line to the PR description,
+so the check tests the two PRs together:
+
+```text title="Pair two PRs"
+Depends-On: ait-detectmate/<Repo>#<number>
+```
+
+To run the same tests locally, clone DetectMateWorkspace and follow its README; the main
+command is `uv run ws suite fast`.
+
+The tests in `tests/library_integration/` are moving to DetectMateWorkspace's `tests/fast/`
+([#297](https://github.com/ait-detectmate/DetectMateService/issues/297)). Until then, change
+them in this repo.
+
 ## Hot-reloading the Docker Compose stack
 
 `docker-compose.hotreload.yml` is an overlay for the stack from
@@ -74,6 +95,12 @@ cp docker-compose.library-source.yml.example docker-compose.library-source.yml
 # edit the volume path in docker-compose.library-source.yml, then:
 docker compose -f docker-compose.yml -f docker-compose.library-source.yml up --build
 ```
+
+To run the Service against a local Library without Docker, use a
+[DetectMateWorkspace](https://github.com/ait-detectmate/DetectMateWorkspace) clone. Its `env/`
+project installs the clones of all DetectMate repos inside it editable and overrides the
+Library pin, so `uv run --project env detectmate --settings <settings.yaml>`, run from the
+DetectMateWorkspace folder, uses your Library checkout.
 
 ## TLS between parser and detector
 

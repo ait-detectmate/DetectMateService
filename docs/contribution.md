@@ -93,6 +93,8 @@ Additional documentation:
 
 Use the GitHub-Webinterface to create a pull-request. Make sure that the target-repository is `ait-detectmate/DetectMateService`.
 
+Every pull-request also runs the Ecosystem check, which tests it together with the other DetectMate repos; see [Cross-repo checks](development.md#cross-repo-checks).
+
 If your pull-request was accepted and merged into the development branch continue with "8. Update your local development branch". If it wasn't accepted, read the comments and fix the problems. Before pushing the changes make sure that you squashed them with your last commit:
 
 ```bash title="Rebase from head"
