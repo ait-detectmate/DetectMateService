@@ -785,6 +785,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add tests and run pytest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cross-repo-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-repo checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1061,6 +1078,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Add tests and run pytest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cross-repo-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-repo checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1159,6 +1193,20 @@ and is installed as part of the <code>dev</code> dependency group. To ensure pre
 <p>To run the tests, run the following command:</p>
 <div class="language-bash highlight"><span class="filename">Run Pytests</span><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--dev<span class="w"> </span>pytest
 </code></pre></div>
+<h3 id="cross-repo-checks">Cross-repo checks</h3>
+<p>Every pull request runs the Ecosystem check from
+<a href="https://github.com/ait-detectmate/DetectMateWorkspace">DetectMateWorkspace</a>. It tests the
+PR's Service commit together with DetectMateLibrary and DetectMatePerformance at their last
+known-good commits, using the cross-repo tests in DetectMateWorkspace.</p>
+<p>If your change needs an open PR in another DetectMate repo, add a line to the PR description,
+so the check tests the two PRs together:</p>
+<div class="language-text highlight"><span class="filename">Pair two PRs</span><pre><span></span><code>Depends-On: ait-detectmate/&lt;Repo&gt;#&lt;number&gt;
+</code></pre></div>
+<p>To run the same tests locally, clone DetectMateWorkspace and follow its README; the main
+command is <code>uv run ws suite fast</code>.</p>
+<p>The tests in <code>tests/library_integration/</code> are moving to DetectMateWorkspace's <code>tests/fast/</code>
+(<a href="https://github.com/ait-detectmate/DetectMateService/issues/297">#297</a>). Until then, change
+them in this repo.</p>
 <h2 id="hot-reloading-the-docker-compose-stack">Hot-reloading the Docker Compose stack</h2>
 <p><code>docker-compose.hotreload.yml</code> is an overlay for the stack from
 <a href="../docker-compose/">Docker Compose reference</a>: it bind-mounts <code>./src</code> into
@@ -1183,6 +1231,11 @@ the volume at your checkout:</p>
 <span class="c1"># edit the volume path in docker-compose.library-source.yml, then:</span>
 docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker-compose.yml<span class="w"> </span>-f<span class="w"> </span>docker-compose.library-source.yml<span class="w"> </span>up<span class="w"> </span>--build
 </code></pre></div>
+<p>To run the Service against a local Library without Docker, use a
+<a href="https://github.com/ait-detectmate/DetectMateWorkspace">DetectMateWorkspace</a> clone. Its <code>env/</code>
+project installs the clones of all DetectMate repos inside it editable and overrides the
+Library pin, so <code>uv run --project env detectmate --settings &lt;settings.yaml&gt;</code>, run from the
+DetectMateWorkspace folder, uses your Library checkout.</p>
 <h2 id="tls-between-parser-and-detector">TLS between parser and detector</h2>
 <p><code>docker-compose.tls.yml</code> is an overlay that switches the parser → detector
 link from IPC to <code>tls+tcp</code>, leaving the rest of the stack unchanged. Generate

@@ -1270,6 +1270,7 @@ git<span class="w"> </span>pull<span class="w"> </span>upstream<span class="w"> 
 </ul>
 <h3 id="7-submit-your-pull-request">7. Submit your pull-request</h3>
 <p>Use the GitHub-Webinterface to create a pull-request. Make sure that the target-repository is <code>ait-detectmate/DetectMateService</code>.</p>
+<p>Every pull-request also runs the Ecosystem check, which tests it together with the other DetectMate repos; see <a href="../development/#cross-repo-checks">Cross-repo checks</a>.</p>
 <p>If your pull-request was accepted and merged into the development branch continue with "8. Update your local development branch". If it wasn't accepted, read the comments and fix the problems. Before pushing the changes make sure that you squashed them with your last commit:</p>
 <div class="language-bash highlight"><span class="filename">Rebase from head</span><pre><span></span><code>git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>HEAD~2
 </code></pre></div>
