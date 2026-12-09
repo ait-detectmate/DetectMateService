@@ -253,7 +253,7 @@ class TestPersistencyImport:
         (EngineState.STOPPED, _make_zip({"metadata.json": b"{}"})),
         (EngineState.RUNNING, _make_zip({"metadata.json": b"{}"})),  # 404 wins over 409
         (EngineState.STOPPED, b"not a zip"),                         # 404 wins over 422
-    ])
+    ], ids=["stopped-zip", "running-zip", "stopped-not-zip"])
     def test_import_no_persistency_configured(self, client, service_with_saver, engine_state, payload):
         service_with_saver._state = engine_state
         service_with_saver.library_component.persistency = None
