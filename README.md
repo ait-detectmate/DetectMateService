@@ -64,6 +64,7 @@ We're happily taking patches and other contributions. Please see the following l
 
 - [Git Workflow](https://ait-detectmate.github.io/DetectMateService/latest/contribution/)
 - [Development](https://ait-detectmate.github.io/DetectMateService/latest/development/)
+- [DetectMateWorkspace](https://github.com/ait-detectmate/DetectMateWorkspace): the DetectMate repos are tested together there
 
 If you encounter any bugs, please create an issue on [GitHub](https://github.com/ait-detectmate/DetectMateService/issues).
 
