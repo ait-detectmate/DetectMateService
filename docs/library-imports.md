@@ -8,9 +8,9 @@ This document provides an overview of where DetectMateService imports from Detec
 |--------|---------------|---------|---------|
 | `CoreComponent` | `detectmatelibrary.common.core` | `core.py`, `component_loader.py` | Base class for all processing components |
 | `CoreConfig` | `detectmatelibrary.common.core` | `core.py`, `config_loader.py`, `config_manager.py` | Base class for configuration schemas |
-| `LogSchema` | `detectmatelibrary.schemas` | Integration tests | Parser input format |
-| `ParserSchema` | `detectmatelibrary.schemas` | Integration tests | Parser output format |
-| `DetectorSchema` | `detectmatelibrary.schemas` | Integration tests | Detector output format |
+| `LogSchema` | `detectmatelibrary.schemas` | Integration tests (DetectMateWorkspace) | Parser input format |
+| `ParserSchema` | `detectmatelibrary.schemas` | Integration tests (DetectMateWorkspace) | Parser output format |
+| `DetectorSchema` | `detectmatelibrary.schemas` | Integration tests (DetectMateWorkspace) | Detector output format |
 
 ## CoreComponent
 
@@ -110,7 +110,7 @@ for how the library interprets the config contents.
 
 ## Protobuf Schemas
 
-**Import location:** Integration tests only (`tests/library_integration/`)
+**Import location:** Integration tests only, in DetectMateWorkspace's [`tests/fast/`](https://github.com/ait-detectmate/DetectMateWorkspace/tree/main/tests/fast)
 
 ```python title="Import Schemas"
 from detectmatelibrary.schemas import LogSchema, ParserSchema, DetectorSchema

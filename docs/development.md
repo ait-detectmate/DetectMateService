@@ -59,9 +59,9 @@ Depends-On: ait-detectmate/<Repo>#<number>
 To run the same tests locally, clone DetectMateWorkspace and follow its README; the main
 command is `uv run ws suite fast`.
 
-The tests in `tests/library_integration/` are moving to DetectMateWorkspace's `tests/fast/`
-([#297](https://github.com/ait-detectmate/DetectMateService/issues/297)). Until then, change
-them in this repo.
+The integration tests that run DetectMateLibrary components inside the Service are in
+DetectMateWorkspace's `tests/fast/`. Add new ones there; see its README section
+[Where tests go](https://github.com/ait-detectmate/DetectMateWorkspace#where-tests-go).
 
 ## Hot-reloading the Docker Compose stack
 
