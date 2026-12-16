@@ -40,7 +40,7 @@ full = [
 
 [dependency-groups]
 dev = [
-    "mike>=2.2.0",
+    "mike @ git+https://github.com/squidfunk/mike.git",
     "pytest>=9.1.0",
     "prek>=0.4.11",
     "pytest-cov>=6.2.1",
@@ -49,7 +49,7 @@ dev = [
     "httpx2>=2.7.0",
     "pymdown-extensions>=10.0",
     "DetectMateService[full]",
-    "mkdocs-material>=9.8.1",
+    "zensical",
 ]
 
 [project.scripts]
