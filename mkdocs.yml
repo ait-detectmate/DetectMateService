@@ -3,6 +3,7 @@ site_url: https://ait-detectmate.github.io/DetectMateService/
 
 theme:
   name: material
+  variant: classic
   logo: img/logo_service.png
   favicon: img/logo.svg
   features:
