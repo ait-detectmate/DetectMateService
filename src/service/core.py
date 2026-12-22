@@ -374,6 +374,7 @@ class Service(Engine, ABC):
 
         # Avoid duplicate handlers if this gets called again with same name
         if logger.handlers:
+            self._route_library_logs(logger)
             return logger
 
         fmt = logging.Formatter("[%(asctime)s] %(levelname)s %(name)s: %(message)s")
@@ -392,7 +393,20 @@ class Service(Engine, ABC):
             )
             fh.setFormatter(fmt)
             logger.addHandler(fh)
+        self._route_library_logs(logger)
         return logger
+
+    @staticmethod
+    def _route_library_logs(logger: logging.Logger) -> None:
+        """Make detectmatelibrary.* logs use the service logger's level and
+        handlers."""
+        # shortcut: one library logger per process, the last built Service wins;
+        # revisit if several Services ever share a process
+        library_logger = logging.getLogger("detectmatelibrary")
+        library_logger.setLevel(logger.level)
+        library_logger.propagate = False
+        # NullHandler: without any handler, logging prints warnings to stderr
+        library_logger.handlers = logger.handlers[:] or [logging.NullHandler()]
 
     def _create_status_report(self, running: bool) -> Dict[str, Any]:
         """Create a status report dictionary with settings and configs."""
