@@ -1413,7 +1413,13 @@
 <td style="text-align: left;"><code>log_level</code></td>
 <td style="text-align: left;"><code>DETECTMATE_LOG_LEVEL</code></td>
 <td style="text-align: left;"><code>INFO</code></td>
-<td style="text-align: left;">Logging level (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>).</td>
+<td style="text-align: left;">Logging level (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>). Applies to the service and to DetectMateLibrary, as do the other <code>log_*</code> settings.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>library_log_level</code></td>
+<td style="text-align: left;"><code>DETECTMATE_LIBRARY_LOG_LEVEL</code></td>
+<td style="text-align: left;"><code>None</code> (same as <code>log_level</code>)</td>
+<td style="text-align: left;">Separate logging level for DetectMateLibrary. At <code>DEBUG</code> the library logs the content of every message.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>log_dir</code></td>
@@ -1425,7 +1431,7 @@
 <td style="text-align: left;"><code>log_to_console</code></td>
 <td style="text-align: left;"><code>DETECTMATE_LOG_TO_CONSOLE</code></td>
 <td style="text-align: left;"><code>true</code></td>
-<td style="text-align: left;">Whether logs are written to stdout/stderr.</td>
+<td style="text-align: left;">Whether logs are written to the console: errors to stderr, everything else to stdout.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>log_to_file</code></td>
@@ -1662,6 +1668,9 @@ Some components ship only with an <a href="../installation/#optional-library-com
 </tr>
 <tr>
 <td><a href="https://ait-detectmate.github.io/DetectMateLibrary/latest/detectors/logbert/">logbert</a></td>
+</tr>
+<tr>
+<td><a href="https://ait-detectmate.github.io/DetectMateLibrary/latest/detectors/missing_value/">missing_value</a></td>
 </tr>
 <tr>
 <td><a href="https://ait-detectmate.github.io/DetectMateLibrary/latest/detectors/new_event/">new_event</a></td>
