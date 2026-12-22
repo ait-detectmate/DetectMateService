@@ -45,3 +45,26 @@ def test_library_logs_follow_service_settings(tmp_path, capsys, monkeypatch, lev
     for output, enabled in ((console, to_console), (file_output, to_file)):
         assert output.count("lib-warning") == int(enabled)
         assert output.count("lib-debug") == int(enabled and level == "DEBUG")
+
+
+def test_library_log_level_overrides_log_level(tmp_path):
+    settings = ServiceSettings(
+        component_type="core",
+        component_name="liblog-override",
+        log_dir=tmp_path,
+        log_level="DEBUG",
+        library_log_level="INFO",
+        log_to_console=False,
+    )
+    service = Service(settings=settings)
+    try:
+        service.log.debug("service-debug")
+        library_logger.debug("lib-debug")
+        library_logger.info("lib-info")
+    finally:
+        service.stop()
+
+    output = "".join(f.read_text() for f in tmp_path.glob("*.log"))
+    assert "service-debug" in output
+    assert "lib-info" in output
+    assert "lib-debug" not in output

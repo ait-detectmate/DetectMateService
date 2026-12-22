@@ -59,6 +59,7 @@ class ServiceSettings(BaseSettings):
     log_to_console: bool = True
     log_to_file: bool = True
     log_level: str = "INFO"
+    library_log_level: str | None = None  # None: same as log_level
 
     # Engine channel (PAIR0)
     engine_addr: str | None = "ipc:///tmp/detectmate.engine.ipc"

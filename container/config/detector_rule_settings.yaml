@@ -1,6 +1,7 @@
 component_name: RuleDetector01
 component_type: RuleDetector  # this is the component class name, the service will automatically search for the matching component config schema
 log_level: "DEBUG"
+library_log_level: "INFO"  # at DEBUG the library logs the content of every message
 log_dir: "/logs"
 
 # HTTP API (management and metrics)

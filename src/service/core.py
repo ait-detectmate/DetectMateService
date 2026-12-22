@@ -396,14 +396,14 @@ class Service(Engine, ABC):
         self._route_library_logs(logger)
         return logger
 
-    @staticmethod
-    def _route_library_logs(logger: logging.Logger) -> None:
-        """Make detectmatelibrary.* logs use the service logger's level and
-        handlers."""
+    def _route_library_logs(self, logger: logging.Logger) -> None:
+        """Make detectmatelibrary.* logs use the service logger's handlers, and
+        its level unless library_log_level is set."""
         # shortcut: one library logger per process, the last built Service wins;
         # revisit if several Services ever share a process
         library_logger = logging.getLogger("detectmatelibrary")
-        library_logger.setLevel(logger.level)
+        level = self.settings.library_log_level or self.settings.log_level
+        library_logger.setLevel(getattr(logging, level.upper(), logging.INFO))
         library_logger.propagate = False
         # NullHandler: without any handler, logging prints warnings to stderr
         library_logger.handlers = logger.handlers[:] or [logging.NullHandler()]
