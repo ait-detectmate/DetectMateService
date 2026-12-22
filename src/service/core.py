@@ -364,37 +364,43 @@ class Service(Engine, ABC):
     # helpers
 
     def _build_logger(self) -> logging.Logger:
+        # component_type is not set yet when __init__ builds the first logger
         component_type = getattr(self, 'component_type', 'service')
-        component_id = getattr(self, 'component_id', 'unknown')
-        Path(self.settings.log_dir).mkdir(parents=True, exist_ok=True)
-        name = f"{component_type}.{component_id}"
-        logger = logging.getLogger(name)
+        logger = logging.getLogger(f"{component_type}.{self.component_id}")
         logger.setLevel(getattr(logging, self.settings.log_level.upper(), logging.INFO))
         logger.propagate = False  # don't bubble to root logger -> avoid duplicate lines
 
-        # Avoid duplicate handlers if this gets called again with same name
-        if logger.handlers:
-            self._route_library_logs(logger)
-            return logger
+        self.settings.log_dir.mkdir(parents=True, exist_ok=True)
+        # getLogger returns the same logger for the same name: only add handlers once
+        if not logger.handlers:
+            log_file = self.settings.log_dir / f"{component_type}_{self.component_id}.log"
+            for handler in self._build_log_handlers(log_file):
+                logger.addHandler(handler)
 
-        fmt = logging.Formatter("[%(asctime)s] %(levelname)s %(name)s: %(message)s")
-
-        # Point the console handler at the real, uncaptured stream & avoid re-adding handlers repeatedly
-        if self.settings.log_to_console:
-            safe_stdout = getattr(sys, "__stdout__", sys.stdout)
-            sh = logging.StreamHandler(safe_stdout)
-            sh.setFormatter(fmt)
-            logger.addHandler(sh)
-        if self.settings.log_to_file:
-            fh = logging.FileHandler(
-                Path(self.settings.log_dir) / f"{component_type}_{component_id}.log",
-                encoding="utf-8",
-                delay=True,  # don't open until first write
-            )
-            fh.setFormatter(fmt)
-            logger.addHandler(fh)
         self._route_library_logs(logger)
         return logger
+
+    def _build_log_handlers(self, log_file: Path) -> list[logging.Handler]:
+        """Create the console and file handlers enabled in the settings."""
+        handlers: list[logging.Handler] = []
+
+        if self.settings.log_to_console:
+            # errors go to stderr, everything else to stdout (same as cli.setup_logging)
+            # sys.__stdout__ / sys.__stderr__ are the real, uncaptured streams
+            stdout_handler = logging.StreamHandler(sys.__stdout__)
+            stdout_handler.addFilter(lambda record: record.levelno < logging.ERROR)
+            stderr_handler = logging.StreamHandler(sys.__stderr__)
+            stderr_handler.setLevel(logging.ERROR)
+            handlers += [stdout_handler, stderr_handler]
+
+        if self.settings.log_to_file:
+            # delay: don't open the file until the first write
+            handlers.append(logging.FileHandler(log_file, encoding="utf-8", delay=True))
+
+        formatter = logging.Formatter("[%(asctime)s] %(levelname)s %(name)s: %(message)s")
+        for handler in handlers:
+            handler.setFormatter(formatter)
+        return handlers
 
     def _route_library_logs(self, logger: logging.Logger) -> None:
         """Make detectmatelibrary.* logs use the service logger's handlers, and

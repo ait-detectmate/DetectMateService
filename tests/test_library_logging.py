@@ -68,3 +68,23 @@ def test_library_log_level_overrides_log_level(tmp_path):
     assert "service-debug" in output
     assert "lib-info" in output
     assert "lib-debug" not in output
+
+
+def test_console_errors_go_to_stderr(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(sys, "__stdout__", sys.stdout)
+    monkeypatch.setattr(sys, "__stderr__", sys.stderr)
+    settings = ServiceSettings(
+        component_type="core", component_name="liblog-stderr", log_dir=tmp_path, log_to_file=False,
+    )
+    service = Service(settings=settings)
+    try:
+        for log, name in ((service.log, "service"), (library_logger, "lib")):
+            log.warning(f"{name}-warning")
+            log.error(f"{name}-error")
+    finally:
+        service.stop()
+
+    out, err = capsys.readouterr()
+    for name in ("service", "lib"):
+        assert out.count(f"{name}-warning") == 1 and f"{name}-warning" not in err
+        assert err.count(f"{name}-error") == 1 and f"{name}-error" not in out
