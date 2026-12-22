@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
@@ -5,7 +6,7 @@ from typing import Any, Dict, Optional, List, Annotated, Union
 import yaml
 from pydantic import (
     BaseModel, ValidationError, model_validator, UrlConstraints, field_serializer, Field, SecretStr,
-    field_validator,
+    field_validator, ValidationInfo,
 )
 from pydantic_core import Url
 from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
@@ -99,6 +100,17 @@ class ServiceSettings(BaseSettings):
         if isinstance(v, str) and not v.strip():
             return None
         return v
+
+    @field_validator("log_level", "library_log_level")
+    @classmethod
+    def _check_log_level(cls, v: str | None, info: ValidationInfo) -> str | None:
+        """Reject unknown level names instead of silently logging at INFO."""
+        if not v and info.field_name == "library_log_level":
+            return None  # unset or empty: same as log_level
+        level = (v or "").upper()
+        if level not in logging.getLevelNamesMapping():
+            raise ValueError(f"unknown log level '{v}', use DEBUG, INFO, WARNING, ERROR or CRITICAL")
+        return level
 
     # serializer so dumps/json/status become strings again
     @field_serializer("out_addr")

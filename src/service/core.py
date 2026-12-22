@@ -367,7 +367,7 @@ class Service(Engine, ABC):
         # component_type is not set yet when __init__ builds the first logger
         component_type = getattr(self, 'component_type', 'service')
         logger = logging.getLogger(f"{component_type}.{self.component_id}")
-        logger.setLevel(getattr(logging, self.settings.log_level.upper(), logging.INFO))
+        logger.setLevel(self.settings.log_level)
         logger.propagate = False  # don't bubble to root logger -> avoid duplicate lines
 
         self.settings.log_dir.mkdir(parents=True, exist_ok=True)
@@ -408,8 +408,7 @@ class Service(Engine, ABC):
         # shortcut: one library logger per process, the last built Service wins;
         # revisit if several Services ever share a process
         library_logger = logging.getLogger("detectmatelibrary")
-        level = self.settings.library_log_level or self.settings.log_level
-        library_logger.setLevel(getattr(logging, level.upper(), logging.INFO))
+        library_logger.setLevel(self.settings.library_log_level or self.settings.log_level)
         library_logger.propagate = False
         # NullHandler: without any handler, logging prints warnings to stderr
         library_logger.handlers = logger.handlers[:] or [logging.NullHandler()]
