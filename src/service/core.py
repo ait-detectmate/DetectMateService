@@ -460,4 +460,10 @@ class Service(Engine, ABC):
     ) -> Literal[False]:
         if not self.service_exit_event.is_set():  # only stop if not already stopped
             self.shutdown()  # shut down gracefully  # close REP socket & thread
+        self.stop()  # engine must be idle before the final save; no-op if run() already stopped it
+        if self.library_component is not None:
+            try:
+                self.library_component.__exit__(_exc_type, _exc_val, _exc_tb)
+            except Exception:
+                self.log.exception("Failed to close library component; its final state may not be saved")
         return False  # propagate exceptions
